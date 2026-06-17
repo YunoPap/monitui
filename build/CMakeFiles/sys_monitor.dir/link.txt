@@ -1,0 +1,1 @@
+/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/sys_monitor.dir/link.d CMakeFiles/sys_monitor.dir/main.cpp.o -o sys_monitor  /usr/lib64/libftxui-component.so.6.1.9 /usr/lib64/libftxui-dom.so.6.1.9 /usr/lib64/libftxui-screen.so.6.1.9

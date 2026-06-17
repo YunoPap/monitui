@@ -1,0 +1,3 @@
+/var/home/yuno/dev/monitui/build/CMakeFiles/sys_monitor.dir
+/var/home/yuno/dev/monitui/build/CMakeFiles/edit_cache.dir
+/var/home/yuno/dev/monitui/build/CMakeFiles/rebuild_cache.dir
