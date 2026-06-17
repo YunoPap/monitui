@@ -5,7 +5,12 @@
 #include <thread>
 #include <chrono>
 
-using namespace std;
+// FTXui
+#include <ftxui/component/component.hpp>
+#include <ftxui/component/screen_interactive.hpp>
+#include <ftxui/dom/elements.hpp>
+
+using namespace ftxui;
 
 struct CpuSnapshot {
     long long idle_time;
@@ -38,6 +43,58 @@ CpuSnapshot get_cpu_snapshot() {
 }
 
 int main (){
+    
+    /*
+     * Render Loop
+     */
+    auto screen = ScreenInteractive::Fullscreen();
+   
+   auto renderer = Renderer([&]() {
+       
+       // Panel 1 CPU Block (Top Left)
+       Element panel_cpu = window(text(" CPU Usage (Task Manager Style)"),
+           vbox({
+               text("Graph / Moving Bars will render here..."),
+               text("Current Average: 0%")
+           })
+       ) | flex;
+       
+       // Panel 2 Storage Drives Block (Top Right)
+       Element panel_disk = window(text(" Storage Disk Volumes "),
+           vbox({
+               text("/dev/nvme0n1p2 : Loading volumes...")
+           })
+       ) | flex;
+       
+       // Panel 3 System Memory Block (Bottom Left)
+       Element panel_mem = window(text(" Memory Allocation "),
+           vbox ({
+               text("Total System Memory: Fetching..."),
+               text("[||||||||........] 50%")
+           })
+       ) | flex;
+       
+       // Panel 4 Graphics Monitor Block (Bottom Right)
+       Element panel_gpu = window(text(" GPU Performance Metrics "), 
+                   vbox({
+                       text("GPU Core Clock: Loading..."),
+                       text("VRAM Usage: 0%")
+                   })
+               ) | flex;
+       
+       Element top_row = hbox({ panel_cpu, panel_disk});
+       Element bottom_row = hbox({ panel_mem, panel_gpu});
+       
+       return vbox({ top_row, bottom_row});
+   }); 
+   
+   screen.Loop(renderer);
+    
+    
+    
+    /*
+     * getting cpu snapshots
+     */
     CpuSnapshot snap1 = get_cpu_snapshot();
     
     std::this_thread::sleep_for(std::chrono::milliseconds(500));
@@ -53,4 +110,5 @@ int main (){
         std::cout << "Current CPU usage: " << cpu_precent << "%\n";
     }
     
+    return 0;
 } 
